@@ -1,0 +1,29 @@
+class FileProcessor extends Thread {
+    String fileName;
+
+    FileProcessor(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public void run() {
+        System.out.println("Processing: " + fileName);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+        System.out.println(fileName + " processed successfully.");
+    }
+}
+
+public class MultithreadedApp {
+    public static void main(String[] args) {
+        FileProcessor t1 = new FileProcessor("File1.txt");
+        FileProcessor t2 = new FileProcessor("File2.txt");
+        FileProcessor t3 = new FileProcessor("File3.txt");
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
